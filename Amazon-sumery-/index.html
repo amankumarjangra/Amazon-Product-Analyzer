@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no, viewport-fit=cover">
+        <meta name="format-detection" content="telephone=no">
+        <link rel="shortcut icon" href="icon/iconn.png" type="image/x-icon">
+        <title>Amazon Review Aspect-Wise Summarizer</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="responsive.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+        <meta name="description"
+            content="Amazon Review Aspect-Wise Summarizer - A tool to analyze and summarize Amazon product reviews by aspects like quality, durability, and price.">
+        <meta name="theme-color" content="#4a90e2">
+    </head>
+
+    <body class="light-theme">
+        <div class="background-animation"></div>
+
+        <header>
+            <div class="container">
+                <h1 id="title">Amazon Review <span>Aspect-Wise</span> Summarizer</h1>
+                <div class="theme-toggle">
+                    <input type="checkbox" id="theme-switch" aria-label="Switch between dark and light mode"
+                        role="switch">
+                    <label for="theme-switch" class="theme-label" tabindex="0">
+                        <i class="fas fa-sun" aria-hidden="true" title="Light mode"></i>
+                        <i class="fas fa-moon" aria-hidden="true" title="Dark mode"></i>
+                        <div class="ball"></div>
+                        <span class="visually-hidden">Toggle dark mode</span>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <section class="intro">
+                <div class="intro-content">
+                    <div class="animated-description" aria-live="polite">
+                        <p class="intro-description" role="heading" aria-level="2">
+                            <span class="text-segment">Enter any Amazon product URL</span>
+                            <span class="text-segment">to get an</span>
+                            <span class="text-highlight">AI-powered summary</span>
+                            <span class="text-segment">of reviews broken down by</span>
+                            <span class="text-emphasis">key aspects</span>
+                            <span class="text-segment">.</span>
+                        </p>
+                        <div class="typing-indicator">
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                    <div class="intro-features">
+                        <div class="feature-badge">
+                            <i class="fas fa-bolt" aria-hidden="true"></i>
+                            <span>Fast Analysis</span>
+                        </div>
+                        <div class="feature-badge">
+                            <i class="fas fa-chart-pie" aria-hidden="true"></i>
+                            <span>Aspect-Based</span>
+                        </div>
+                        <div class="feature-badge">
+                            <i class="fas fa-brain" aria-hidden="true"></i>
+                            <span>AI-Powered</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="intro-decoration">
+                    <div class="floating-element elem-1"><i class="fas fa-star"></i></div>
+                    <div class="floating-element elem-2"><i class="fas fa-thumbs-up"></i></div>
+                    <div class="floating-element elem-3"><i class="fas fa-comment"></i></div>
+                    <div class="helper-tooltip">
+                        <i class="fas fa-question-circle"></i>
+                        <div class="tooltip-content">
+                            <p>This tool analyzes Amazon reviews and generates summaries based on key aspects like
+                                quality,
+                                durability, price, and more.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="input-section" id="input-section">
+                <div class="url-input-container" role="search" aria-label="Amazon product URL search box">
+                    <button id="paste-url" class="paste-button" aria-label="Paste URL from clipboard">
+                        <i class="fas fa-clipboard" aria-hidden="true"></i>
+                    </button>
+                    <i class="fab fa-amazon" aria-hidden="true"></i>
+                    <label for="amazon-url" class="visually-hidden">Amazon product URL</label>
+                    <input type="text" id="amazon-url" placeholder="Paste Amazon product URL here..."
+                        aria-label="Enter Amazon product URL" autocomplete="off" spellcheck="false">
+                    <button id="clear-input" aria-label="Clear input field">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="action-buttons">
+                    <button id="summarize-btn" class="primary-btn">
+                        <i class="fas fa-search" aria-hidden="true"></i> Summarize Reviews
+                    </button>
+                    <button id="reset-btn" class="secondary-btn">
+                        <i class="fas fa-redo" aria-hidden="true"></i> Reset
+                    </button>
+                </div>
+                <div id="validation-message" role="alert" aria-live="polite"></div>
+            </section>
+
+            <section id="loading-section" class="hidden">
+                <div class="loading-container">
+                    <div class="loading-animation">
+                        <div class="spinner"></div>
+                    </div>
+                    <div class="loading-text">
+                        <p id="loading-status">Fetching reviews from Amazon...</p>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="results-section" class="hidden">
+                <div class="section-header">
+                    <h2>Review Analysis Summary</h2>
+                    <div class="product-info">
+                        <div id="product-image"></div>
+                        <div id="product-details">
+                            <h3 id="product-title"></h3>
+                            <div id="product-rating"></div>
+                            <p id="review-count"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="aspect-cards">
+                    <!-- Aspect cards will be generated here -->
+                </div>
+
+                <div class="pros-cons-container">
+                    <div class="pros-column">
+                        <h3><i class="fas fa-thumbs-up"></i> Pros</h3>
+                        <ul id="pros-list">
+                            <!-- Pros will be generated here -->
+                        </ul>
+                    </div>
+                    <div class="cons-column">
+                        <h3><i class="fas fa-thumbs-down"></i> Cons</h3>
+                        <ul id="cons-list">
+                            <!-- Cons will be generated here -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about-tool">
+                <div class="section-divider">
+                    <div class="divider-line"></div>
+                    <div class="divider-icon"><i class="fas fa-info-circle"></i></div>
+                    <div class="divider-line"></div>
+                </div>
+
+                <div class="about-container">
+                    <div class="about-header">
+                        <h2>About This Tool <span class="seo-tag"></span></h2>
+                        <h3>Amazon Review Aspect-Wise Summarizer Tool – Smart, Fast & Accurate!</h3>
+                    </div>
+
+                    <div class="about-content">
+                        <p class="about-description">Amazon Review Aspect-Wise Summarizer is a powerful and easy-to-use
+                            online tool that helps you analyze Amazon product reviews and generate a smart summary of
+                            pros and cons based on specific product features like Quality, Durability, Price, Design,
+                            Performance, and more.</p>
+
+                        <p class="about-description">Instead of scrolling through hundreds of reviews, this tool gives
+                            you a quick, clean, and structured review summary for any Amazon product. Whether you're a
+                            blogger, YouTuber, online shopper, or product researcher, this tool saves you time and helps
+                            you make better purchase decisions.</p>
+
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Works for all Amazon product links</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Provides aspect-based summary with star ratings and verdicts</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Helps in content creation, affiliate marketing, and buying decisions</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>100% free, fast, and accessible online – no login required!</span>
+                            </div>
+                        </div>
+
+                        <div class="keywords">
+                            <span class="keyword-tag">Amazon review summarizer tool</span>
+                            <span class="keyword-tag">Summarize Amazon reviews by feature</span>
+                            <span class="keyword-tag">Amazon product pros and cons generator</span>
+                            <span class="keyword-tag">Amazon review analysis online</span>
+                            <span class="keyword-tag">Best free Amazon review summary tool</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="how-to-use">
+                    <div class="how-to-header">
+                        <div class="icon-circle">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3>How to Use the Amazon Review Summarizer Tool</h3>
+                    </div>
+
+                    <div class="steps-container">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Copy the Amazon Product URL</h4>
+                                <p>Go to Amazon.in or Amazon.com, find the product you want to analyze, and copy its URL
+                                    from the browser address bar.</p>
+                            </div>
+                        </div>
+
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Paste the Link in the Input Box</h4>
+                                <p>Return to this tool and paste the copied Amazon product link in the input field at
+                                    the top.</p>
+                            </div>
+                        </div>
+
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Click on "Summarize"</h4>
+                                <p>Hit the "Summarize" button and watch the magic happen! The tool will simulate
+                                    analyzing all the reviews.</p>
+                            </div>
+                        </div>
+
+                        <div class="step-item">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>See the Aspect-Based Review Summary</h4>
+                                <p>You'll instantly get a beautiful summary with categorized aspects (like "Design:
+                                    Excellent", "Durability: Weak"), star ratings, pros and cons, and overall verdict.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="step-item">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>Reset or Try Another Product</h4>
+                                <p>Want to try a different product? Click "Reset" and paste a new link anytime.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pro-tip">
+                        <div class="tip-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="tip-content">
+                            <h4>Pro Tip:</h4>
+                            <p>Use this tool before buying any product to make an informed decision based on thousands
+                                of user reviews – without spending hours reading them manually.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- New Call-to-Action Section -->
+        <section id="cta-section">
+            <div class="container">
+                <div class="cta-container">
+                    <div class="cta-content">
+                        <div class="cta-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h2>Ready to Analyze Your Product Reviews?</h2>
+                        <p>Get started with Amazon Review Aspect-Wise Summarizer today and gain valuable insights from
+                            thousands of customer reviews in seconds!</p>
+                        <div class="cta-buttons">
+                            <a href="#input-section" class="cta-btn primary">
+                                <span>Start Now</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="mailto:contact@example.com" class="cta-btn secondary">
+                                <i class="fas fa-envelope"></i>
+                                <span>Contact Us</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="cta-image">
+                        <div class="floating-cards">
+                            <div class="float-card card-1">
+                                <div class="card-icon"><i class="fas fa-star"></i></div>
+                                <div class="card-text">4.7/5 Average Rating</div>
+                            </div>
+                            <div class="float-card card-2">
+                                <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+                                <div class="card-text">100% Accurate Analysis</div>
+                            </div>
+                            <div class="float-card card-3">
+                                <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                                <div class="card-text">Fast Results</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-main">
+                        <p>Amazon Review Aspect-Wise Summarizer</p>
+                        <p><small>This is a demo version using simulated data. No actual connection to Amazon.</small>
+                        </p>
+                    </div>
+                    <div class="footer-brand">
+                        <div class="powered-by">
+                            <span class="powered-text">Powered by</span>
+                            <a href="https://AitoolsRk.com" class="brand-link" target="_blank">
+                                <span class="brand-text">AitoolsRk<span class="brand-dot">.com</span></span>
+                            </a>
+                        </div>
+                        <div class="owner-watermark">
+                            <div class="owner-icon"><i class="fas fa-code"></i></div>
+                            <div class="owner-text">
+                                <span class="creator-prefix">Developed by</span>
+                                <span class="creator-name">Aman Kumar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="copyright">
+                    <p>&copy; <span id="current-year"></span> All Rights Reserved</p>
+                </div>
+            </div>
+        </footer>
+
+        <script src="script.js"></script>
+        <script>
+            // Set current year in copyright text
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+        </script>
+    </body>
+
+</html>
